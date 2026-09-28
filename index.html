@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ender Pearl Quest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #17152b, #30284f, #6b4c6d);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .game {
+            max-width: 650px;
+            width: 100%;
+            padding: 45px 30px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .small {
+            letter-spacing: 4px;
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-weight: normal;
+            font-size: 20px;
+            opacity: 0.85;
+            margin-bottom: 35px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #30284f;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        .heart {
+            font-size: 35px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <div class="small">NEW QUEST AVAILABLE</div>
+
+        <h1>ENDERPEARL QUEST</h1>
+
+        <h2>Arnau — Level 24</h2>
+
+        <p>
+            Hola, Arnauet. ❤️
+        </p>
+
+        <p>
+            Alguien ha decidido que cumplir 24 años
+            no te da derecho a recibir tus regalos
+            tan fácilmente.
+        </p>
+
+        <p>
+            Hay <strong>4 regalos</strong> escondidos.<br>
+            Para encontrarlos tendrás que superar
+            algunas pruebas.
+        </p>
+
+        <p>
+            ¿Estás preparado para comenzar la misión?
+        </p>
+
+        <button class="button" onclick="startQuest()">
+            ACEPTAR MISIÓN
+        </button>
+
+        <div class="heart">❤️</div>
+
+    </div>
+
+    <script>
+        function startQuest() {
+            alert("La aventura de Arnauet está a punto de comenzar... 🎮❤️");
+        }
+    </script>
+
+</body>
+</html>
