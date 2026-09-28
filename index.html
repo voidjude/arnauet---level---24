@@ -1,133 +1,735 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ender Pearl Quest</title>
+  <title>ENDERPEARL QUEST — Arnau Level 24</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-            min-height: 100vh;
-            font-family: Georgia, serif;
-            background: linear-gradient(135deg, #17152b, #30284f, #6b4c6d);
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 25px;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #49306b 0%, #17142b 45%, #090914 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
 
-        .game {
-            max-width: 650px;
-            width: 100%;
-            padding: 45px 30px;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 25px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        }
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.5;
+      background-image:
+        radial-gradient(circle, white 1px, transparent 1px);
+      background-size: 55px 55px;
+    }
 
-        .small {
-            letter-spacing: 4px;
-            font-size: 13px;
-            opacity: 0.7;
-            margin-bottom: 20px;
-        }
+    .game {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
 
-        h1 {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
+    .screen {
+      display: none;
+      animation: appear 0.5s ease;
+    }
 
-        h2 {
-            font-weight: normal;
-            font-size: 20px;
-            opacity: 0.85;
-            margin-bottom: 35px;
-        }
+    .screen.active {
+      display: block;
+    }
 
-        p {
-            font-size: 18px;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
 
-        .button {
-            display: inline-block;
-            padding: 15px 35px;
-            border: none;
-            border-radius: 50px;
-            background: white;
-            color: #30284f;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-        .button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
-        }
+    .card {
+      background: rgba(20, 18, 38, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
 
-        .heart {
-            font-size: 35px;
-            margin-top: 30px;
-        }
-    </style>
+    .small-title {
+      letter-spacing: 4px;
+      font-size: 13px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 10vw, 70px);
+      margin: 5px 0;
+      letter-spacing: 3px;
+    }
+
+    h2 {
+      font-size: clamp(25px, 6vw, 42px);
+      margin-top: 10px;
+    }
+
+    h3 {
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #e6e1f2;
+    }
+
+    .level {
+      display: inline-block;
+      margin: 15px 0 25px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 16px 20px;
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #9b5cff, #e45cff);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .quest-number {
+      color: #d8a6ff;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 14px;
+    }
+
+    .story {
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    .question {
+      font-size: 22px;
+      line-height: 1.4;
+      margin: 25px 0;
+    }
+
+    .option {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: left;
+      font-weight: normal;
+    }
+
+    .option:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .feedback {
+      min-height: 80px;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .correct {
+      color: #8cffb1;
+    }
+
+    .wrong {
+      color: #ff8c9b;
+    }
+
+    .xp {
+      margin-bottom: 20px;
+      text-align: right;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .progress-container {
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9b5cff, #e45cff);
+      transition: width 0.4s ease;
+    }
+
+    .gift {
+      font-size: 70px;
+      margin: 10px;
+    }
+
+    .clue {
+      margin-top: 25px;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px dashed rgba(255,255,255,0.3);
+    }
+
+    .secret {
+      font-size: 13px;
+      opacity: 0.5;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 23px 18px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      .question {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="game">
+  <div class="stars"></div>
 
-        <div class="small">NEW QUEST AVAILABLE</div>
+  <main class="game">
 
-        <h1>ENDERPEARL QUEST</h1>
+    <!-- ========================= -->
+    <!-- PANTALLA INICIO -->
+    <!-- ========================= -->
 
-        <h2>Arnau — Level 24</h2>
+    <section id="home" class="screen active">
+      <div class="card">
 
-        <p>
-            Hola, Arnauet. ❤️
-        </p>
+        <div class="small-title">A DIGITAL ADVENTURE</div>
 
-        <p>
-            Alguien ha decidido que cumplir 24 años
-            no te da derecho a recibir tus regalos
-            tan fácilmente.
-        </p>
+        <h1>ENDERPEARL</h1>
+        <h2>QUEST</h2>
 
-        <p>
-            Hay <strong>4 regalos</strong> escondidos.<br>
-            Para encontrarlos tendrás que superar
-            algunas pruebas.
-        </p>
+        <div class="level">
+          ARNAU — LEVEL 24
+        </div>
 
         <p>
-            ¿Estás preparado para comenzar la misión?
+          Una aventura preparada especialmente para ti.
+          <br>
+          Cuatro regalos.
+          <br>
+          Cuatro misiones.
+          <br>
+          Y una historia que empezó de una forma bastante absurda.
         </p>
 
-        <button class="button" onclick="startQuest()">
-            ACEPTAR MISIÓN
+        <button onclick="startQuest()">
+          🎮 ACEPTAR MISIÓN
         </button>
 
-        <div class="heart">❤️</div>
+        <div class="secret">
+          WARNING: puede contener demasiado amor.
+        </div>
 
-    </div>
+      </div>
+    </section>
 
-    <script>
-        function startQuest() {
-            alert("La aventura de Arnauet está a punto de comenzar... 🎮❤️");
-        }
-    </script>
+
+    <!-- ========================= -->
+    <!-- INTRO QUEST 1 -->
+    <!-- ========================= -->
+
+    <section id="questIntro" class="screen">
+      <div class="card">
+
+        <div class="quest-number">
+          QUEST #01
+        </div>
+
+        <h2>THE BEGINNING</h2>
+
+        <div class="story">
+
+          <p>
+            Antes de conseguir tu primer regalo...
+            tenemos que volver al principio.
+          </p>
+
+          <p>
+            A una época en la que todavía no sabíamos
+            todo lo que iba a pasar.
+          </p>
+
+          <p>
+            Era Navidad. 🎄
+          </p>
+
+          <p>
+            Y entonces ocurrió algo bastante absurdo.
+          </p>
+
+          <p>
+            Una ender pearl cayó del cielo.
+            <br>
+            O eso dijo un chico. 👀
+          </p>
+
+        </div>
+
+        <button onclick="startQuiz()">
+          🔮 DESCUBRIR QUÉ PASÓ
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- QUIZ -->
+    <!-- ========================= -->
+
+    <section id="quiz" class="screen">
+      <div class="card">
+
+        <div class="quest-number">
+          PRUEBA #1
+        </div>
+
+        <div class="xp">
+          XP: <span id="xp">0</span>
+        </div>
+
+        <div class="progress-container">
+          <div id="progress" class="progress"></div>
+        </div>
+
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <div id="feedback" class="feedback">
+          Elige una respuesta...
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- QUEST COMPLETADA -->
+    <!-- ========================= -->
+
+    <section id="questComplete" class="screen">
+      <div class="card">
+
+        <div class="gift">🎁</div>
+
+        <div class="quest-number">
+          QUEST #01 COMPLETADA
+        </div>
+
+        <h2>¡MISIÓN SUPERADA!</h2>
+
+        <p>
+          Parece que todavía recuerdas bastante bien
+          cómo empezó todo.
+        </p>
+
+        <p>
+          Pero superar una misión tiene una recompensa...
+        </p>
+
+        <button onclick="showClue()">
+          🔐 REVELAR PISTA
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- PISTA REGALO 1 -->
+    <!-- ========================= -->
+
+    <section id="clue" class="screen">
+      <div class="card">
+
+        <div class="gift">🗝️</div>
+
+        <div class="quest-number">
+          RECOMPENSA #01
+        </div>
+
+        <h2>HAS DESBLOQUEADO UNA PISTA</h2>
+
+        <div class="clue">
+
+          <p>
+            📍 <strong>AQUÍ IRÁ LA PISTA DEL PRIMER REGALO</strong>
+          </p>
+
+          <p>
+            Todavía no hemos decidido dónde esconderlo...
+            así que este texto lo cambiaremos después. 😉
+          </p>
+
+        </div>
+
+        <button onclick="nextQuest()">
+          ➡️ CONTINUAR LA AVENTURA
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- PRÓXIMAMENTE -->
+    <!-- ========================= -->
+
+    <section id="comingSoon" class="screen">
+      <div class="card">
+
+        <div class="gift">🏔️</div>
+
+        <div class="quest-number">
+          QUEST #02
+        </div>
+
+        <h2>THE ROAD</h2>
+
+        <p>
+          Esta parte todavía está bloqueada.
+        </p>
+
+        <p>
+          Pero tranquilo, Arnauet...
+          <br>
+          acabamos de empezar. 👀
+        </p>
+
+        <button class="secondary" onclick="goHome()">
+          🏠 VOLVER AL INICIO
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <script>
+
+    /* =========================
+       DATOS DEL QUIZ
+       ========================= */
+
+    const questions = [
+
+      {
+        question: "¿Quién dio el primer paso?",
+        answers: [
+          "Tú",
+          "Arnau",
+          "Una ender pearl",
+          "Técnicamente fue culpa de Minecraft"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "¿En qué época del año comenzó esta historia?",
+        answers: [
+          "Primavera",
+          "Verano",
+          "Otoño",
+          "Navidad"
+        ],
+        correct: 3
+      },
+
+      {
+        question: "¿Dónde fue nuestra primera cita?",
+        answers: [
+          "Barcelona",
+          "Badalona",
+          "Bellver de Cerdanya",
+          "El Nether"
+        ],
+        correct: 1
+      },
+
+      {
+        question: "¿Qué objeto tuvo un papel MUY importante al principio de nuestra historia?",
+        answers: [
+          "Un diamante",
+          "Una espada de hierro",
+          "Una ender pearl",
+          "Un pico de netherite"
+        ],
+        correct: 2
+      },
+
+      {
+        question: "¿Cómo se llaman nuestros dos pequeños?",
+        answers: [
+          "Steve y Alex",
+          "Ender y Pearl",
+          "Creeper y Zombie",
+          "Arnau y Arnauet"
+        ],
+        correct: 1
+      }
+
+    ];
+
+
+    let currentQuestion = 0;
+    let xp = 0;
+    let answered = false;
+
+
+    /* =========================
+       CAMBIAR DE PANTALLA
+       ========================= */
+
+    function showScreen(id) {
+
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(id).classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+
+    /* =========================
+       INICIO
+       ========================= */
+
+    function startQuest() {
+      showScreen("questIntro");
+    }
+
+
+    /* =========================
+       EMPEZAR QUIZ
+       ========================= */
+
+    function startQuiz() {
+
+      currentQuestion = 0;
+      xp = 0;
+
+      document.getElementById("xp").textContent = xp;
+
+      showScreen("quiz");
+
+      loadQuestion();
+    }
+
+
+    /* =========================
+       CARGAR PREGUNTA
+       ========================= */
+
+    function loadQuestion() {
+
+      answered = false;
+
+      const q = questions[currentQuestion];
+
+      document.getElementById("question").textContent = q.question;
+
+      const answersContainer = document.getElementById("answers");
+
+      answersContainer.innerHTML = "";
+
+      document.getElementById("feedback").innerHTML =
+        "Elige una respuesta...";
+
+      const progress =
+        (currentQuestion / questions.length) * 100;
+
+      document.getElementById("progress").style.width =
+        progress + "%";
+
+
+      q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.textContent =
+          String.fromCharCode(65 + index) + ") " + answer;
+
+        button.classList.add("option");
+
+        button.onclick = function() {
+          checkAnswer(index);
+        };
+
+        answersContainer.appendChild(button);
+
+      });
+
+    }
+
+
+    /* =========================
+       COMPROBAR RESPUESTA
+       ========================= */
+
+    function checkAnswer(selected) {
+
+      if (answered) {
+        return;
+      }
+
+      const q = questions[currentQuestion];
+
+      const feedback =
+        document.getElementById("feedback");
+
+      if (selected === q.correct) {
+
+        answered = true;
+
+        xp += 100;
+
+        document.getElementById("xp").textContent = xp;
+
+        feedback.innerHTML = `
+          <div class="correct">
+            🟢 <strong>CORRECTO</strong>
+            <br><br>
+            +100 XP
+          </div>
+        `;
+
+        setTimeout(() => {
+
+          currentQuestion++;
+
+          if (currentQuestion >= questions.length) {
+
+            document.getElementById("progress").style.width =
+              "100%";
+
+            showScreen("questComplete");
+
+          } else {
+
+            loadQuestion();
+
+          }
+
+        }, 1200);
+
+
+      } else {
+
+        feedback.innerHTML = `
+          <div class="wrong">
+            ❌ <strong>INCORRECTO</strong>
+            <br><br>
+            Piénsalo otra vez, Arnauet. 👀
+            <br>
+            <small>Inténtalo de nuevo.</small>
+          </div>
+        `;
+
+      }
+
+    }
+
+
+    /* =========================
+       MOSTRAR PISTA
+       ========================= */
+
+    function showClue() {
+
+      showScreen("clue");
+
+    }
+
+
+    /* =========================
+       SIGUIENTE QUEST
+       ========================= */
+
+    function nextQuest() {
+
+      showScreen("comingSoon");
+
+    }
+
+
+    /* =========================
+       VOLVER A INICIO
+       ========================= */
+
+    function goHome() {
+
+      showScreen("home");
+
+    }
+
+  </script>
 
 </body>
 </html>
