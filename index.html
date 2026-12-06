@@ -24,6 +24,46 @@ input{font:inherit;background:#100d1c;color:white;border:1px solid #77658f;borde
 .progressline{height:7px;background:#453752;border-radius:8px;overflow:hidden}.progressline span{display:block;height:100%;background:#c9b8ed}
 footer{text-align:center;color:#9e92b1;font-size:.78rem;margin-top:25px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{border-radius:17px}.cardgrid{gap:6px}.memory{min-height:70px}}
+
+/* LEVEL 24 VISUAL UPGRADE */
+:root{--bg:#090713;--panel:#171126;--panel2:#241a39;--purple:#c3a5ff;--silver:#edf0fb;--muted:#bcb2d0;--line:#75618f}
+body{background:
+ radial-gradient(ellipse at 50% -15%,rgba(165,119,255,.25),transparent 48%),
+ radial-gradient(circle at 8% 35%,rgba(102,75,151,.12),transparent 25%),
+ linear-gradient(180deg,#100b1b,#090711 75%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px}
+.wrap{width:min(980px,94%);padding-top:30px}
+.panel{position:relative;background:linear-gradient(145deg,rgba(42,31,64,.97),rgba(17,13,29,.99) 68%);border:1px solid rgba(195,165,255,.38);box-shadow:0 24px 70px #0008,inset 0 1px 0 #ffffff12}
+.panel:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#ffffff08,transparent 32%,transparent 70%,#c4a5ff08)}
+.hero{background:radial-gradient(ellipse at 50% 0%,#624887 0%,#302044 42%,#110d1c 100%);border:1px solid #c5b0ef;box-shadow:0 0 45px #a77be933,inset 0 0 50px #c5a5ff12}
+.title{font-weight:950;letter-spacing:.045em;text-shadow:0 3px 0 #0005,0 0 28px #c7a8ff2b}
+.eyebrow{letter-spacing:.2em;text-shadow:0 0 14px #c5a5ff77}
+button{border:1px solid #bba2e7;background:linear-gradient(180deg,#72569a,#39294f);box-shadow:0 5px 0 #21162f,0 9px 22px #0005,inset 0 1px 0 #ffffff35;text-shadow:0 1px 2px #0006}
+button:hover{box-shadow:0 5px 0 #21162f,0 0 24px #b99af477,inset 0 1px 0 #ffffff55}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #21162f}
+.choice{background:linear-gradient(100deg,#302342,#20182f);border-color:#65527e}
+.choice:hover{border-color:#c3a5ff;background:linear-gradient(100deg,#493360,#2b2040)}
+.quest{background:linear-gradient(100deg,#1d162c,#171122);border-color:#58466e;box-shadow:inset 0 1px 0 #ffffff08}
+.quest:not(.locked):hover{border-color:#c3a5ff;box-shadow:0 0 20px #b99af433}
+.stat{background:linear-gradient(145deg,#211832,#151020);border-color:#66537d}
+.bar{background:#332843;border:1px solid #5d4b73}.bar>span{background:linear-gradient(90deg,#8c68ca,#d7c7f5,#eef0fb);box-shadow:0 0 14px #c5a5ff}
+.message{background:linear-gradient(100deg,#1b1429,#120e1d);border-left-color:#c3a5ff;box-shadow:inset 0 0 18px #b99af40b}
+.pill{background:#211832;border-color:#a48acb;box-shadow:0 0 15px #b99af422}
+.mascot{box-shadow:0 5px 18px #0008,0 0 0 3px #ffffff08}
+.gamearea{height:310px;background:linear-gradient(180deg,#20172e,#11101b);border:1px solid #8e78ad;box-shadow:inset 0 0 35px #0009,0 12px 30px #0005}
+.gamearea:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#090711aa),repeating-linear-gradient(180deg,transparent 0 28px,#ffffff08 29px 30px);pointer-events:none}
+.roadline{width:42%;left:29%;border-left:3px dashed #c9c4d7;border-right:3px dashed #c9c4d7;opacity:.25}
+.player{filter:drop-shadow(0 5px 7px #000);font-size:2.4rem}
+.obstacle{filter:drop-shadow(0 4px 5px #000);z-index:3}
+.memory{background:linear-gradient(145deg,#51406a,#211831);box-shadow:0 4px 0 #120d1b,inset 0 1px 0 #ffffff25;font-size:2rem}
+.memory.open,.memory.matched{background:linear-gradient(145deg,#6a5488,#302343);box-shadow:0 0 18px #c3a5ff44}
+.success{text-shadow:0 0 15px #9fe0c177}
+@keyframes silverPulse{0%,100%{text-shadow:0 0 12px #c8b3ff33}50%{text-shadow:0 0 28px #d8c6ff99}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero .title{animation:silverPulse 3s ease-in-out infinite}
+.hero button{animation:floaty 3s ease-in-out infinite}
+@media(max-width:600px){.wrap{padding-top:15px}.gamearea{height:270px}}
+
 </style>
 </head>
 <body>
@@ -94,7 +134,35 @@ function beginChallenge(i){state.screen="challenge";save();[quiz1,road,mystery,m
 function question(title,prompt,opts,correct,nextFn){render(`<section class="panel"><span class="pill">${title}</span><h2>${prompt}</h2><div id="opts">${opts.map((o,j)=>`<button class="choice" onclick="answer(this,${j},${correct},'${nextFn}')">${o}</button>`).join("")}</div><div id="feedback" class="feedback"></div></section>`)}
 function answer(btn,j,correct,fn){let all=[...document.querySelectorAll(".choice")];all.forEach(b=>b.disabled=true);if(j===correct){btn.classList.add("correct");el("feedback").innerHTML='<span class="success">CORRECT!</span>';setTimeout(()=>window[fn](),650)}else{btn.classList.add("wrong");el("feedback").innerHTML='<span class="error">TRY AGAIN!</span>';setTimeout(()=>all.forEach(b=>{b.disabled=false;b.classList.remove("wrong")}),700)}}
 function quiz1(){let qs=[["¿Quién dio el primer paso para empezar esta historia?",["Tú","Arnau","Una señal del universo","Koromo, obviamente"],1],["¿En qué época del año comenzó nuestra historia?",["Primavera","Verano","Otoño","Navidad"],3],["¿Dónde fue nuestra primera cita?",["Barcelona","Badalona","Bellver de Cerdanya","En otra dimensión"],1],["¿Por dónde empezamos a hablar?",["WhatsApp","TikTok","Instagram","Discord"],2],["¿Cómo se llaman nuestros dos pequeños?",["Steve y Alex","Ender y Pearl","Creeper y Zombie","Arnau y Arnauet"],1]];let n=0;function step(){if(n===qs.length){win(0);return}question("THE OUTFIT · "+(n+1)+"/5",qs[n][0],qs[n][1],qs[n][2],"next")}window.next=()=>{n++;step()};step()}
-function road(){render(`<section class="panel"><h2>ROAD RUSH 🏍️</h2><p class="sub">Esquiva los obstáculos y recoge 5 engranajes. Usa ← → o A / D.</p><div class="row between"><b>GEARS: <span id="gears">0</span>/5</b><b>VIDAS: <span id="lives">3</span></b></div><div class="gamearea" id="roadArea"><div class="roadline"></div><div class="player" id="bike">🏍️</div></div><div class="row between"><button onclick="moveBike(-1)">←</button><button onclick="moveBike(1)">→</button></div><div class="feedback" id="roadMsg">¡A por esos engranajes!</div></section>`);let lane=1,gears=0,lives=3,ticks=0;window.moveBike=d=>{lane=Math.max(0,Math.min(2,lane+d));el("bike").style.left=(lane*30+20)+"%"};let key=e=>{if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")moveBike(-1);if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")moveBike(1)};window.addEventListener("keydown",key);let timer=setInterval(()=>{ticks++;if(ticks%2===0){gears++;el("gears").textContent=gears;if(gears>=5){clearInterval(timer);window.removeEventListener("keydown",key);win(1);return}}else{let hazard=Math.floor(Math.random()*3);if(hazard===lane){lives--;el("lives").textContent=lives;if(lives<=0){clearInterval(timer);window.removeEventListener("keydown",key);el("roadMsg").textContent="¡Inténtalo otra vez!";setTimeout(()=>road(),900);return}}}let area=el("roadArea");let item=document.createElement("div");item.className="obstacle";item.textContent=ticks%2===0?"⚙️":"🚧";item.style.left=(Math.floor(Math.random()*3)*30+17)+"%";item.style.top="10px";area.appendChild(item);setTimeout(()=>item.remove(),700)},900)}
+function road(){
+render(`<section class="panel"><div class="row between"><span class="pill">ARCADE RACE · 01</span><b>🏍️ ROAD RUSH</b></div><p class="sub">Esquiva los conos y recoge 5 engranajes plateados. Usa ← → o A / D, o los controles táctiles.</p><div class="row between"><b>GEARS: <span id="gears">0</span>/5</b><b>VIDAS: <span id="lives">♥ ♥ ♥</span></b></div><div class="gamearea" id="roadArea" style="background:linear-gradient(90deg,#171222 0 12%,#292137 12% 14%,#171222 14% 86%,#292137 86% 88%,#171222 88%),linear-gradient(#292137,#171222)"><div class="roadline"></div><div class="player" id="bike">🏍️</div></div><div class="row between"><button onclick="moveBike(-1)">◀ LEFT</button><button onclick="moveBike(1)">RIGHT ▶</button></div><div class="feedback" id="roadMsg">¡Conduce con cuidado, jugador!</div></section>`);
+let lane=1,gears=0,lives=3,ended=false,items=[],frame=0,lastSpawn=0;
+const area=el("roadArea");
+window.moveBike=d=>{if(ended)return;lane=Math.max(0,Math.min(2,lane+d));el("bike").style.left=(lane*30+20)+"%"};
+function key(e){if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")moveBike(-1);if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")moveBike(1)}
+window.addEventListener("keydown",key);
+function spawn(){
+ let good=Math.random()>.43;
+ let l=Math.floor(Math.random()*3);
+ let node=document.createElement("div");node.className="obstacle";node.textContent=good?"⚙️":"🚧";node.style.left=(l*30+18)+"%";node.style.top="-35px";area.appendChild(node);
+ items.push({node,l,good,y:-35,done:false});
+}
+let timer=setInterval(()=>{
+ if(ended){clearInterval(timer);window.removeEventListener("keydown",key);return}
+ frame++;if(frame%2===0)spawn();
+ for(let it of items){
+  it.y+=7;it.node.style.top=it.y+"px";
+  if(!it.done&&it.y>205&&it.y<260&&it.l===lane){
+   it.done=true;
+   if(it.good){gears++;el("gears").textContent=gears;it.node.textContent="✨"}
+   else{lives--;el("lives").textContent="♥ ".repeat(Math.max(0,lives));it.node.textContent="💥"}
+  }
+ }
+ items=items.filter(it=>{if(it.y>320){it.node.remove();return false}return true});
+ if(gears>=5){ended=true;clearInterval(timer);window.removeEventListener("keydown",key);win(1);return}
+ if(lives<=0){ended=true;clearInterval(timer);window.removeEventListener("keydown",key);el("roadMsg").innerHTML='<span class="error">¡Vuelve a intentarlo! Koromo cree en ti.</span>';setTimeout(()=>road(),1100)}
+},55);
+}
 function mystery(){let n=0,qs=[["¿Cuántas letras tiene PEARL?",["4","5","6"],1],["¿Cuántos años cumple Arnau?",["23","24","25"],1],["¿Cuántas personas forman esta pareja?",["1","2","3"],1]];function step(){if(n===3){render(`<section class="panel center"><h2 class="silver">SAFE UNLOCKED</h2><p class="sub">Introduce la combinación secreta.</p><input id="code" maxlength="4" inputmode="numeric" placeholder="_ _ _ _"><div id="feedback" class="feedback"></div><button onclick="checkCode()">UNLOCK</button></section>`);window.checkCode=()=>{if(el("code").value==="5242")win(2);else el("feedback").innerHTML='<span class="error">ACCESS DENIED</span>'};return}question("THE MYSTERY · "+(n+1)+"/3",qs[n][0],qs[n][1],qs[n][2],"mnext")}window.mnext=()=>{n++;step()};step()}
 function memory(){let faces=["🐶","🐿️","❤️","🏍️","🌅","💎"];let deck=[...faces,...faces].sort(()=>Math.random()-.5);let open=[],matched=0,lock=false;render(`<section class="panel"><h2>MEMORY MATCH</h2><p class="sub">Encuentra las seis parejas.</p><div class="row between"><b>PAIRS: <span id="pairs">0</span>/6</b><b>MOVES: <span id="moves">0</span></b></div><div class="cardgrid" id="cards"></div></section>`);let moves=0;deck.forEach((v,i)=>{let b=document.createElement("button");b.className="memory";b.textContent="?";b.onclick=()=>{if(lock||b.classList.contains("matched")||open.includes(i))return;b.textContent=v;b.classList.add("open");open.push(i);if(open.length===2){moves++;el("moves").textContent=moves;let [a,c]=open;if(deck[a]===deck[c]){[a,c].forEach(k=>document.querySelectorAll(".memory")[k].classList.add("matched"));matched++;el("pairs").textContent=matched;open=[];if(matched===6)setTimeout(()=>win(3),500)}else{lock=true;setTimeout(()=>{[a,c].forEach(k=>{let x=document.querySelectorAll(".memory")[k];x.textContent="?";x.classList.remove("open")});open=[];lock=false},650)}}};el("cards").appendChild(b)})}
 function winter(){let n=0,qs=[["¿Qué símbolo continúa la secuencia? ❄️ 🔥 ❄️ 🔥 ❄️ ...",["🔥","❄️","🌙"],0],["¿Qué elemento NO ayuda a mantener el calor?",["Una manta","Un abrigo","Un ventilador"],2],["La temperatura está a -5 °C y sube 3 grados. ¿A cuánto está?",["-8 °C","-2 °C","2 °C"],1]];function step(){if(n===3){win(4);return}question("WINTER SURVIVAL · "+(n+1)+"/3",qs[n][0],qs[n][1],qs[n][2],"wnext")}window.wnext=()=>{n++;step()};step()}
